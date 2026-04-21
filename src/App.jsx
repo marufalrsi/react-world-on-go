@@ -1,11 +1,15 @@
 
 import './App.css'
-import Countries from './components/countries/Countries'
-
+import { Suspense } from 'react'
+import Countries from './components/Countries/Countries'
+const countriesPromises = fetch('https://openapi.programming-hero.com/api/all')
+.then(res => res.json())
 function App() {    
   return (
     <>
-      <Countries></Countries>
+    <Suspense fallback={<p>nadir vai Loading...</p>}>
+      <Countries countriesPromises={countriesPromises}></Countries>
+    </Suspense>
     </>
   )
 }
